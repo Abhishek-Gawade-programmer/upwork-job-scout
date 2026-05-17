@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upwork Job Scout Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="settings-layout">
+      <header class="hero">
+        <div class="hero-logo">UJS</div>
+        <div>
+          <h1>Upwork Job Scout Settings</h1>
+          <p>Configure scoring weights and understand exactly why jobs are marked GO, WAIT, or SKIP.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Scoring weights</h2>
+        <p class="subtext">Weights are auto-normalized. You can set any non-negative values.</p>
+        <form id="settings-form" class="weights-form">
+          <label>
+            Day advantage
+            <span class="info-tag" title="Tuesday to Thursday perform best, Sunday is moderate, Saturday is weakest.">i</span>
+            <input id="weight-day" type="number" min="0" step="0.05" />
+          </label>
+          <label>
+            Client-time fit
+            <span class="info-tag" title="Highest score when client local time is 9:00 to 11:30 AM.">i</span>
+            <input id="weight-timeWindow" type="number" min="0" step="0.05" />
+          </label>
+          <label>
+            Posting freshness
+            <span class="info-tag" title="Best posting-age window is around 2 to 4 hours after posting.">i</span>
+            <input id="weight-postingAge" type="number" min="0" step="0.05" />
+          </label>
+          <div class="actions">
+            <button type="submit">Save settings</button>
+            <span id="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>How verdicts are calculated</h2>
+        <ul>
+          <li><strong>Formula:</strong> Final score = Day (40%) + Client-time (40%) + Freshness (20%) by default.</li>
+          <li><strong>GO:</strong> score >= 75.</li>
+          <li><strong>WAIT:</strong> score 50-74, typically means timing can improve.</li>
+          <li><strong>SKIP:</strong> score below 50, poor timing and low expected visibility.</li>
+        </ul>
+        <details>
+          <summary>Why warnings are shown</summary>
+          <p>
+            Client-quality warnings (payment verification, hire rate, phone verification, member history, region mapping) are informational.
+            They help you avoid risky clients but do not directly change the score in this version.
+          </p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

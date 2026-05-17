@@ -1,0 +1,138 @@
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #0f1217;
+  color: #e8ecf2;
+}
+
+.settings-layout {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.hero {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #141922;
+  border: 1px solid #2c3340;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.hero-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f1217;
+  background: linear-gradient(135deg, #54f0c9 0%, #8db7ff 100%);
+  flex: 0 0 auto;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+p {
+  margin: 0;
+  color: #b9c2d1;
+}
+
+.card {
+  background: #141922;
+  border: 1px solid #2c3340;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.subtext {
+  margin-bottom: 12px;
+}
+
+.weights-form {
+  display: grid;
+  gap: 12px;
+}
+
+.weights-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.weights-form input {
+  background: #0f1217;
+  border: 1px solid #2f3847;
+  color: #eff3fa;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.info-tag {
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f1217;
+  background: #8db7ff;
+  cursor: help;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button {
+  border: 1px solid #2f3847;
+  background: #1c2532;
+  color: #eff3fa;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #222f40;
+}
+
+#status {
+  color: #8bf8b9;
+  font-size: 13px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+details {
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  color: #9fc0ff;
+}
