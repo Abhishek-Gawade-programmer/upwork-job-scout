@@ -42,4 +42,19 @@ describe("getClientWarnings", () => {
     expect(warnings.some((w) => w.key === "payment_not_verified")).toBe(false);
     expect(warnings.some((w) => w.key === "unknown_region")).toBe(false);
   });
+
+  it("does not show unknown region for Australia or UK clients", () => {
+    for (const country of ["Australia", "UK", "United Kingdom"]) {
+      const warnings = getClientWarnings({
+        ...baseJob,
+        clientCountry: country,
+        paymentVerified: true,
+        phoneVerified: true,
+        hireRatePercent: 80,
+        jobsPosted: 20
+      });
+
+      expect(warnings.some((w) => w.key === "unknown_region")).toBe(false);
+    }
+  });
 });
